@@ -19,11 +19,11 @@ static int dm_test_cmd_pinmux_status_pinname(struct unit_test_state *uts)
 
 	/* Test that 'pinmux status <pinname>' displays the selected pin. */
 	run_command("pinmux status a5", 0);
-	ut_assert_nextlinen("a5        : gpio output .");
+	ut_assert_nextlinen("a5                  : gpio output .");
 	ut_assert_console_end();
 
 	run_command("pinmux status P7", 0);
-	ut_assert_nextlinen("P7        : GPIO2 bias-pull-down input-enable.");
+	ut_assert_nextlinen("P7                  : GPIO2 bias-pull-down input-enable.");
 	ut_assert_console_end();
 
 	run_command("pinmux status P9", 0);
