@@ -27,6 +27,15 @@ config SPL_SPMI_MSM
 	  Support SPMI bus implementation found on Qualcomm Snapdragon SoCs
 	  in SPL.
 
+config SPMI_MTK_PMIF
+	bool "Support MediaTek SPMI-PMIF bus"
+	depends on SPMI
+	help
+	  Support SPMI bus implementation found on MediaTek SoCs. This
+	  driver currently supports the following SoCs:
+	    * MT8195
+	    * MT8196
+
 config SPMI_SANDBOX
 	bool "Support for Sandbox SPMI bus"
 	depends on SPMI
