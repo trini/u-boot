@@ -471,6 +471,13 @@ config DM_PMIC_MTK_PWRAP
 	  on different MediaTek SoCs. The PMIC wrapper is a proprietary
 	  hardware to connect the PMIC.
 
+config DM_PMIC_MTK_SPMI
+	bool "Enable driver for MediaTek PMIC Support over SPMI"
+	depends on SPMI
+	help
+	  Say yes here to add support for controlling MediaTek PMICs using the
+	  SPMI bus.
+
 endif
 
 config PMIC_TPS65217
