@@ -88,7 +88,8 @@ static int scmi_smccc_get_channel(struct udevice *dev,
 	u32 func_id;
 	int ret;
 
-	if (dev_read_u32(protocol, "arm,smc-id", &func_id)) {
+	if (!dev_has_ofnode(protocol) ||
+	    dev_read_u32(protocol, "arm,smc-id", &func_id)) {
 		/* Uses agent base channel */
 		*channel = container_of(base_chan, struct scmi_channel, ref);
 
