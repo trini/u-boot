@@ -132,6 +132,14 @@
 #define RX_WMARK_SHIFT		16
 #define RX_WMARK_MASK		(0xfff << RX_WMARK_SHIFT)
 
+/* HCON register */
+#define DWMCI_GET_TRANS_MODE(x)	(((x) >> 16) & 0x3)
+#define DWMCI_DMAIF_IDMA	0x0
+#define DWMCI_DMAIF_DWDMA	0x1
+#define DWMCI_DMAIF_GDMA	0x2
+#define DWMCI_DMAIF_NODMA	0x3
+#define DWMCI_IS_64BIT_ADDR(x)	(((x) >> 27) & 0x1)
+
 #define DWMCI_IDMAC_OWN		BIT(31)
 #define DWMCI_IDMAC_CH		BIT(4)
 #define DWMCI_IDMAC_FS		BIT(3)
