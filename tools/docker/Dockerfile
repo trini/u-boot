@@ -161,12 +161,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
 # Build GRUB UEFI targets for ARM & RISC-V, 32-bit and 64-bit, and LoongArch
 # 64-bit
-RUN git clone --depth 1 -b grub-2.14 \
-	https://gitlab.freedesktop.org/gnu-grub/grub.git /tmp/grub && \
-	cd /tmp/grub && \
-	git config --global user.name "GitLab CI Runner" && \
-	git config --global user.email trini@konsulko.com && \
-	GNULIB_URL=https://https.git.savannah.gnu.org/git/gnulib.git ./bootstrap && \
+RUN wget --retry-connrefused -O - https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets/grub-2.16/grub-2.16.tar.xz | tar -C /tmp -xJ && \
+	cd /tmp/grub-2.16 && \
 	mkdir -p /opt/grub && \
 	./configure --target=aarch64 --with-platform=efi \
 	CC=gcc \
@@ -245,7 +241,7 @@ RUN git clone --depth 1 -b grub-2.14 \
 	make -j$(nproc) && \
 	./grub-mkimage -O x86_64-efi -o /opt/grub/grub_x64.efi --prefix= -d \
 	grub-core normal echo lsefimmap lsefi lsefisystab efinet tftp minicmd && \
-	rm -rf /tmp/grub
+	rm -rf /tmp/grub-2.16
 
 RUN git clone --depth 1 -b v10.1.2 \
 	https://gitlab.com/qemu-project/qemu.git /tmp/qemu && \
