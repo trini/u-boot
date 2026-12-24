@@ -243,11 +243,11 @@ RUN wget --retry-connrefused -O - https://gitlab.freedesktop.org/api/v4/projects
 	grub-core normal echo lsefimmap lsefi lsefisystab efinet tftp minicmd && \
 	rm -rf /tmp/grub-2.16
 
-RUN wget --retry-connrefused -O - https://download.qemu.org/qemu-10.1.2.tar.xz | tar -C /tmp -xJ && \
-	cd /tmp/qemu-10.1.2 && \
+RUN wget --retry-connrefused -O - https://download.qemu.org/qemu-11.2.0.tar.xz | tar -C /tmp -xJ && \
+	cd /tmp/qemu-11.2.0 && \
 	./configure --prefix=/opt/qemu --target-list="aarch64-softmmu,arm-softmmu,i386-softmmu,loongarch64-softmmu,m68k-softmmu,mips-softmmu,mips64-softmmu,mips64el-softmmu,mipsel-softmmu,ppc-softmmu,riscv32-softmmu,riscv64-softmmu,sh4-softmmu,x86_64-softmmu,xtensa-softmmu" && \
 	make -j$(nproc) all install && \
-	rm -rf /tmp/qemu-10.1.2
+	rm -rf /tmp/qemu-11.2.0
 
 # Build OP-TEE for qemu_arm64
 RUN git clone --depth=1 https://github.com/OP-TEE/optee_os.git /tmp/optee_os \
