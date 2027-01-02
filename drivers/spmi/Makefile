@@ -4,4 +4,5 @@
 
 obj-$(CONFIG_$(PHASE_)SPMI)  += spmi-uclass.o
 obj-$(CONFIG_$(PHASE_)SPMI_MSM) += spmi-msm.o
+obj-$(CONFIG_SPMI_MTK_PMIF) += spmi-mtk-pmif.o
 obj-$(CONFIG_SPMI_SANDBOX) += spmi-sandbox.o

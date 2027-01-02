@@ -2970,11 +2970,39 @@ static int mmc_power_cycle(struct mmc *mmc)
 
 int mmc_get_op_cond(struct mmc *mmc, bool quiet)
 {
-	bool uhs_en = supports_uhs(mmc->cfg->host_caps);
+	bool uhs_en;
 	int err;
 
 	if (mmc->has_init)
 		return 0;
+
+	/*
+	 * all hosts are capable of 1 bit bus-width and able to use the legacy
+	 * timings.
+	 */
+	mmc->host_caps = mmc->cfg->host_caps | MMC_CAP(MMC_LEGACY) |
+			 MMC_MODE_1BIT;
+
+	if (IS_ENABLED(CONFIG_MMC_SPEED_MODE_SET)) {
+		if (mmc->user_speed_mode != MMC_MODES_END) {
+			int i;
+
+			/* set host caps */
+			if (mmc->host_caps & MMC_CAP(mmc->user_speed_mode)) {
+				/* Remove all existing speed capabilities */
+				for (i = MMC_LEGACY; i < MMC_MODES_END; i++)
+					mmc->host_caps &= ~MMC_CAP(i);
+				mmc->host_caps |= (MMC_CAP(mmc->user_speed_mode)
+						   | MMC_CAP(MMC_LEGACY) |
+						   MMC_MODE_1BIT);
+			} else {
+				log_err("bus_mode requested is not supported\n");
+				return -EINVAL;
+			}
+		}
+	}
+
+	uhs_en = supports_uhs(mmc->host_caps);
 
 	err = mmc_power_init(mmc);
 	if (err)
@@ -3062,30 +3090,6 @@ int mmc_start_init(struct mmc *mmc)
 	bool no_card;
 	int err = 0;
 
-	/*
-	 * all hosts are capable of 1 bit bus-width and able to use the legacy
-	 * timings.
-	 */
-	mmc->host_caps = mmc->cfg->host_caps | MMC_CAP(MMC_LEGACY) |
-			 MMC_MODE_1BIT;
-
-	if (IS_ENABLED(CONFIG_MMC_SPEED_MODE_SET)) {
-		if (mmc->user_speed_mode != MMC_MODES_END) {
-			int i;
-			/* set host caps */
-			if (mmc->host_caps & MMC_CAP(mmc->user_speed_mode)) {
-				/* Remove all existing speed capabilities */
-				for (i = MMC_LEGACY; i < MMC_MODES_END; i++)
-					mmc->host_caps &= ~MMC_CAP(i);
-				mmc->host_caps |= (MMC_CAP(mmc->user_speed_mode)
-						   | MMC_CAP(MMC_LEGACY) |
-						   MMC_MODE_1BIT);
-			} else {
-				log_err("bus_mode requested is not supported\n");
-				return -EINVAL;
-			}
-		}
-	}
 #if CONFIG_IS_ENABLED(DM_MMC)
 	mmc_deferred_probe(mmc);
 #endif

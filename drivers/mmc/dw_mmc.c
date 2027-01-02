@@ -681,13 +681,15 @@ static void dwmci_init_fifo(struct dwmci_host *host)
 
 static void dwmci_init_dma(struct dwmci_host *host)
 {
-	int addr_config;
+	u32 hcon = dwmci_readl(host, DWMCI_HCON);
+
+	if (DWMCI_GET_TRANS_MODE(hcon) != DWMCI_DMAIF_IDMA)
+		host->fifo_mode = true;
 
 	if (host->fifo_mode)
 		return;
 
-	addr_config = (dwmci_readl(host, DWMCI_HCON) >> 27) & 0x1;
-	if (addr_config == 1) {
+	if (DWMCI_IS_64BIT_ADDR(hcon)) {
 		host->dma_64bit_address = true;
 		host->regs = &dwmci_idmac_regs64;
 		debug("%s: IDMAC supports 64-bit address mode\n", __func__);
