@@ -48,43 +48,43 @@ Example
     dev: pinctrl
     =>
     => pinmux status
-    P0        : UART TX.
-    P1        : UART RX.
-    P2        : I2S SCK.
-    P3        : I2S SD.
-    P4        : I2S WS.
-    P5        : GPIO0 bias-pull-up input-disable.
-    P6        : GPIO1 drive-open-drain.
-    P7        : GPIO2 bias-pull-down input-enable.
-    P8        : GPIO3 bias-disable.
+    P0                  : UART TX.
+    P1                  : UART RX.
+    P2                  : I2S SCK.
+    P3                  : I2S SD.
+    P4                  : I2S WS.
+    P5                  : GPIO0 bias-pull-up input-disable.
+    P6                  : GPIO1 drive-open-drain.
+    P7                  : GPIO2 bias-pull-down input-enable.
+    P8                  : GPIO3 bias-disable.
     =>
     => pinmux status P0
-    P0        : UART TX.
+    P0                  : UART TX.
     =>
     => pinmux status -a
     --------------------------
     pinctrl-gpio:
-    a0        : gpio input .
-    a1        : gpio input .
-    a2        : gpio input .
-    a3        : gpio input .
-    a4        : gpio input .
-    a5        : gpio output .
-    a6        : gpio output .
-    a7        : gpio input .
-    a8        : gpio input .
-    a9        : gpio input .
+    a0                  : gpio input .
+    a1                  : gpio input .
+    a2                  : gpio input .
+    a3                  : gpio input .
+    a4                  : gpio input .
+    a5                  : gpio output .
+    a6                  : gpio output .
+    a7                  : gpio input .
+    a8                  : gpio input .
+    a9                  : gpio input .
     --------------------------
     pinctrl:
-    P0        : UART TX.
-    P1        : UART RX.
-    P2        : I2S SCK.
-    P3        : I2S SD.
-    P4        : I2S WS.
-    P5        : GPIO0 bias-pull-up input-disable.
-    P6        : GPIO1 drive-open-drain.
-    P7        : GPIO2 bias-pull-down input-enable.
-    P8        : GPIO3 bias-disable.
+    P0                  : UART TX.
+    P1                  : UART RX.
+    P2                  : I2S SCK.
+    P3                  : I2S SD.
+    P4                  : I2S WS.
+    P5                  : GPIO0 bias-pull-up input-disable.
+    P6                  : GPIO1 drive-open-drain.
+    P7                  : GPIO2 bias-pull-down input-enable.
+    P8                  : GPIO3 bias-disable.
 
 Configuration
 -------------

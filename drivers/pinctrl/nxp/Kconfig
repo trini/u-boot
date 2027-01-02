@@ -165,3 +165,14 @@ config PINCTRL_VYBRID
 	  configuration. This driver is different from the linux one,
 	  this is a simple implementation, only parses the 'fsl,pins'
 	  property and configure related registers.
+
+config PINCTRL_LAYERSCAPE_RCW
+	bool "NXP Layerscape RCW pad-mux driver"
+	depends on FSL_LAYERSCAPE && PINMUX
+	default y if ARCH_LX2160A || ARCH_LX2162A
+	help
+	  Say Y here to mux the pads of the Layerscape SoCs at runtime. The
+	  pads are muxed by fields of the RCW: the driver changes it in the
+	  DCSR view of DCFG, reading the fields from the status registers in
+	  its CCSR view. Only the LX2160A is described.
+	  The I2C bus recovery needs it to switch the pads of a bus to GPIO.

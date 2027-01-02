@@ -8,7 +8,7 @@
 
 #include <linux/errno.h>
 
-#define PINNAME_SIZE	10
+#define PINNAME_SIZE	20
 #define PINMUX_SIZE	90
 
 /**
